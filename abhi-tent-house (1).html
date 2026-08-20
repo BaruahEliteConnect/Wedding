@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhi Tent House — Tinsukia, Assam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F3E9D6;
+    --cream-dark:#E7D9B4;
+    --maroon:#5C1220;
+    --maroon-deep:#3E0C15;
+    --red:#9E1B24;
+    --gold:#C6961D;
+    --gold-light:#E7C875;
+    --ink:#16241F;
+    --ink-2:#1E322B;
+    --ivory:#F6EFDD;
+    --shadow: 0 10px 30px rgba(60,20,10,0.15);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--maroon-deep);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3,.display{
+    font-family:'Cormorant SC', serif;
+    font-weight:600;
+    letter-spacing:0.02em;
+    color:var(--maroon);
+  }
+  .eyebrow{
+    font-family:'Barlow Condensed', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.28em;
+    font-size:13px;
+    font-weight:600;
+    color:var(--red);
+  }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit; cursor:pointer;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- Gamosa woven border strip (signature motif) ---------- */
+  .gamosa-strip{
+    height:26px;
+    width:100%;
+    background:
+      repeating-linear-gradient(90deg, var(--red) 0 3px, transparent 3px 26px),
+      repeating-linear-gradient(0deg, var(--red) 0 3px, var(--ivory) 3px 23px, var(--red) 23px 26px);
+    background-color:var(--ivory);
+    border-top:2px solid var(--gold);
+    border-bottom:2px solid var(--gold);
+  }
+  .gamosa-strip.thin{height:12px;}
+
+  /* ---------- Nav ---------- */
+  header.site-nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--cream);
+    border-bottom:3px double var(--gold);
+  }
+  .navbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; max-width:1120px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand .mark{
+    width:36px;height:36px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 60%, var(--maroon) 100%);
+    border:2px solid var(--maroon);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--ivory); font-family:'Cormorant SC',serif; font-weight:700; font-size:16px;
+  }
+  .brand-name{font-family:'Cormorant SC',serif; font-size:22px; color:var(--maroon); font-weight:700;}
+  .brand-name small{display:block; font-family:'Barlow Condensed',sans-serif; letter-spacing:0.22em; font-size:10px; color:var(--red); font-weight:600;}
+  nav.links{display:flex; gap:26px; font-family:'Barlow Condensed',sans-serif; letter-spacing:0.1em; text-transform:uppercase; font-size:15px; font-weight:600;}
+  nav.links a{text-decoration:none; color:var(--maroon-deep); padding-bottom:4px; border-bottom:2px solid transparent; transition:border-color .2s, color .2s;}
+  nav.links a:hover{border-color:var(--gold); color:var(--red);}
+  .cart-btn{
+    display:flex; align-items:center; gap:8px;
+    background:var(--maroon); color:var(--ivory);
+    border:none; border-radius:999px; padding:9px 18px;
+    font-family:'Barlow Condensed',sans-serif; letter-spacing:0.08em; text-transform:uppercase; font-weight:600; font-size:14px;
+    box-shadow:var(--shadow);
+  }
+  .cart-btn:hover{background:var(--red);}
+  .cart-count{
+    background:var(--gold); color:var(--maroon-deep); border-radius:50%;
+    width:20px;height:20px; display:flex;align-items:center;justify-content:center; font-size:12px; font-weight:700;
+  }
+  .menu-toggle{display:none; background:none; border:none; font-size:26px; color:var(--maroon);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:linear-gradient(180deg, #F7ECD4 0%, #F0DFB6 55%, #E7CE95 100%);
+    padding-bottom:0;
+  }
+  .hero-drape{position:relative; height:150px; overflow:visible;}
+  .hero-drape svg{position:absolute; top:0; left:0; width:100%; height:100%;}
+  .hero-inner{
+    display:grid; grid-template-columns:1.15fr 1fr; gap:48px; align-items:center;
+    padding:10px 24px 60px; max-width:1120px; margin:0 auto;
+  }
+  .hero-inner h1{font-size:clamp(44px,6vw,78px); line-height:0.98; margin-bottom:6px;}
+  .hero-inner h1 span{color:var(--red); display:block; font-size:0.55em; letter-spacing:0.08em;}
+  .hero-tag{font-size:19px; color:var(--maroon-deep); margin:18px 0 24px; max-width:44ch;}
+  .hero-cta{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; text-decoration:none; padding:13px 26px; border-radius:4px;
+    font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.12em; font-weight:600; font-size:15px;
+    border:2px solid var(--maroon); transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:var(--shadow);}
+  .btn-solid{background:var(--maroon); color:var(--ivory);}
+  .btn-solid:hover{background:var(--red); border-color:var(--red);}
+  .btn-outline{background:transparent; color:var(--maroon);}
+  .trust-row{display:flex; gap:22px; margin-top:34px; flex-wrap:wrap;}
+  .trust-item{display:flex; align-items:center; gap:8px; font-family:'Barlow Condensed',sans-serif; font-size:14px; letter-spacing:0.03em; color:var(--maroon-deep); font-weight:600;}
+  .trust-item .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);}
+
+  /* Hero visual: temple + river + sun, all CSS/SVG */
+  .hero-scene{position:relative; height:340px; border-radius:6px; overflow:hidden; box-shadow:var(--shadow); border:3px solid var(--gold);}
+  .hero-scene .sky{position:absolute; inset:0; background:linear-gradient(180deg,#FBE3B8 0%, #F5B26B 45%, #E88A5C 65%, #C9DDD8 100%);}
+  .hero-scene .sun{position:absolute; left:50%; top:38%; width:74px; height:74px; background:radial-gradient(circle, #FFF3D6 0%, #FFD27A 55%, #F2A94A 100%); border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 40px 10px rgba(255,190,90,0.5);}
+  .hero-scene .water{position:absolute; left:0; right:0; bottom:0; height:38%; background:linear-gradient(180deg,#CDE3DA,#8FB9AE);}
+  .hero-scene .water::before{content:"";position:absolute; inset:0; background:repeating-linear-gradient(90deg, rgba(255,255,255,0.35) 0 2px, transparent 2px 40px); opacity:.6;}
+  .hero-scene .hills{position:absolute; left:-5%; right:-5%; bottom:34%; height:60px; background:#7C93A6; clip-path:polygon(0% 100%,8% 40%,20% 80%,32% 20%,46% 70%,60% 10%,74% 60%,88% 25%,100% 70%,100% 100%); opacity:.55;}
+  .hero-scene .temple{position:absolute; left:50%; bottom:34%; transform:translateX(-50%); width:210px;}
+  .hero-scene .temple .roof{width:0;height:0; border-left:105px solid transparent; border-right:105px solid transparent; border-bottom:46px solid var(--maroon-deep); margin:0 auto;}
+  .hero-scene .temple .body{background:#C7A876; height:70px; border:3px solid var(--maroon-deep); border-top:none; position:relative;}
+  .hero-scene .temple .body::before,.hero-scene .temple .body::after{content:"";position:absolute; top:14px; width:20px; height:38px; background:var(--maroon-deep); border-radius:10px 10px 0 0;}
+  .hero-scene .temple .body::before{left:22px;}
+  .hero-scene .temple .body::after{right:22px;}
+  .hero-scene .temple .door{position:absolute; left:50%; bottom:0; width:34px; height:46px; background:var(--maroon-deep); transform:translateX(-50%); border-radius:14px 14px 0 0;}
+  .hero-scene .birds{position:absolute; font-size:14px; color:var(--maroon-deep); opacity:.5;}
+  .hero-scene .gold-frame{position:absolute; inset:0; border:1px solid rgba(255,255,255,0.4); pointer-events:none;}
+
+  /* ---------- Section shells ---------- */
+  section{padding:78px 0;}
+  .section-head{text-align:center; max-width:640px; margin:0 auto 46px;}
+  .section-head h2{font-size:clamp(32px,4vw,46px); margin-top:8px;}
+  .section-head p{color:var(--maroon-deep); opacity:.8; margin-top:12px; font-size:16px;}
+  .dark{background:var(--ink); color:var(--ivory);}
+  .dark h2, .dark h3, .dark .display{color:var(--ivory);}
+  .dark .eyebrow{color:var(--gold-light);}
+
+  /* ---------- Catalog ---------- */
+  .cat-tabs{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:36px;}
+  .cat-tab{
+    padding:8px 16px; border-radius:999px; border:1.5px solid var(--maroon);
+    font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.06em; font-weight:600; font-size:13.5px;
+    background:transparent; color:var(--maroon);
+  }
+  .cat-tab.active{background:var(--maroon); color:var(--ivory);}
+  .price-ledger{border:2px solid var(--maroon); border-radius:6px; overflow:hidden; box-shadow:var(--shadow); background:var(--ivory);}
+  .ledger-group{border-top:2px dashed var(--gold);}
+  .ledger-group:first-child{border-top:none;}
+  .ledger-title{
+    background:var(--maroon); color:var(--gold-light);
+    font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.14em; font-size:14px; font-weight:600;
+    padding:10px 20px;
+  }
+  .ledger-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 20px; border-bottom:1px solid #E4D6AE;
+    font-size:15.5px;
+  }
+  .ledger-row:last-child{border-bottom:none;}
+  .ledger-row:nth-child(even){background:#FBF4E4;}
+  .ledger-row .amt{font-family:'Barlow Condensed',sans-serif; font-weight:700; color:var(--red); font-size:17px;}
+
+  /* ---------- Booking ---------- */
+  .steps{display:flex; justify-content:center; gap:0; margin-bottom:44px; flex-wrap:wrap;}
+  .step-dot{
+    display:flex; flex-direction:column; align-items:center; gap:8px; position:relative; padding:0 26px;
+  }
+  .step-dot .num{
+    width:38px;height:38px;border-radius:50%; border:2px solid var(--maroon); color:var(--maroon);
+    display:flex; align-items:center; justify-content:center; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px;
+    background:var(--cream);
+  }
+  .step-dot.active .num{background:var(--maroon); color:var(--ivory);}
+  .step-dot.done .num{background:var(--gold); border-color:var(--gold); color:var(--maroon-deep);}
+  .step-dot .lbl{font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; font-size:12.5px; letter-spacing:0.08em; color:var(--maroon-deep); font-weight:600;}
+  .step-dot:not(:last-child)::after{
+    content:""; position:absolute; top:19px; left:100%; width:26px; height:2px; background:var(--gold);
+  }
+
+  .step-panel{display:none;}
+  .step-panel.active{display:block; animation:fadeUp .35s ease;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+
+  .event-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px; max-width:760px; margin:0 auto;}
+  .event-card{
+    border:2px solid var(--maroon); border-radius:8px; padding:26px 16px; text-align:center; background:var(--ivory);
+    font-family:'Cormorant SC',serif; font-size:20px; color:var(--maroon); font-weight:600;
+  }
+  .event-card .ic{font-size:30px; display:block; margin-bottom:10px;}
+  .event-card.selected{background:var(--maroon); color:var(--ivory); box-shadow:var(--shadow);}
+
+  .booking-layout{display:grid; grid-template-columns:1fr 320px; gap:34px; align-items:start;}
+  .item-search{
+    width:100%; padding:12px 16px; border:2px solid var(--maroon); border-radius:6px; font-size:15px; margin-bottom:22px; background:var(--ivory); font-family:'Work Sans',sans-serif;
+  }
+  .booking-items{max-height:560px; overflow-y:auto; padding-right:6px;}
+  .booking-cat-title{
+    font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.14em; font-size:13.5px; color:var(--red); font-weight:700;
+    margin:22px 0 10px; border-bottom:1px solid var(--gold); padding-bottom:6px;
+  }
+  .booking-cat-title:first-child{margin-top:0;}
+  .item-row{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    background:var(--ivory); border:1px solid #E4D6AE; border-radius:6px; padding:10px 14px; margin-bottom:8px;
+  }
+  .item-row .iname{font-size:15px; font-weight:500;}
+  .item-row .iprice{font-size:12.5px; color:var(--red); font-family:'Barlow Condensed',sans-serif; font-weight:600;}
+  .qty-ctrl{display:flex; align-items:center; gap:0; border:1.5px solid var(--maroon); border-radius:5px; overflow:hidden;}
+  .qty-ctrl button{background:var(--cream); border:none; width:28px; height:28px; font-size:16px; color:var(--maroon); font-weight:700;}
+  .qty-ctrl button:hover{background:var(--gold-light);}
+  .qty-ctrl .qv{width:34px; text-align:center; font-size:14px; font-weight:600;}
+
+  .cart-side{
+    position:sticky; top:100px; background:var(--maroon); color:var(--ivory); border-radius:8px; padding:24px; box-shadow:var(--shadow);
+  }
+  .cart-side h3{color:var(--gold-light); font-size:22px; margin-bottom:14px;}
+  .cart-side .crow{display:flex; justify-content:space-between; font-size:14px; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.15);}
+  .cart-side .empty{opacity:.7; font-size:14px; padding:12px 0;}
+  .cart-side .total-row{display:flex; justify-content:space-between; font-family:'Cormorant SC',serif; font-size:24px; margin-top:14px; padding-top:14px; border-top:2px solid var(--gold);}
+  .cart-side .btn{width:100%; text-align:center; margin-top:16px;}
+
+  .step-nav{display:flex; justify-content:space-between; margin-top:30px; max-width:1120px;}
+
+  /* Form */
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; max-width:760px; margin:0 auto;}
+  .form-grid .full{grid-column:1/-1;}
+  label{display:block; font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.08em; font-size:13px; font-weight:600; color:var(--maroon); margin-bottom:6px;}
+  input[type=text],input[type=tel],input[type=email],textarea,select{
+    width:100%; padding:11px 14px; border:2px solid var(--maroon); border-radius:5px; font-size:15px; background:var(--ivory); font-family:'Work Sans',sans-serif;
+  }
+  textarea{resize:vertical; min-height:76px;}
+  .radio-row{display:flex; gap:18px; padding-top:6px;}
+  .radio-row label{display:flex; align-items:center; gap:6px; text-transform:none; font-size:15px; font-family:'Work Sans',sans-serif; letter-spacing:0; font-weight:400; color:var(--maroon-deep);}
+  .hint{font-size:12px; color:var(--maroon-deep); opacity:.65; margin-top:4px;}
+  .err{font-size:12.5px; color:var(--red); margin-top:4px; display:none;}
+
+  /* Summary */
+  .summary-box{max-width:640px; margin:0 auto; background:var(--ivory); border:2px solid var(--maroon); border-radius:8px; padding:30px; box-shadow:var(--shadow);}
+  .summary-box h4{font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.12em; font-size:14px; color:var(--red); margin:18px 0 8px; font-weight:700;}
+  .summary-box h4:first-child{margin-top:0;}
+  .srow{display:flex; justify-content:space-between; font-size:14.5px; padding:4px 0;}
+  .sline{border-top:1px dashed var(--gold); margin:14px 0;}
+
+  /* Payment */
+  .pay-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; max-width:760px; margin:0 auto;}
+  .pay-card{border:2px solid var(--maroon); border-radius:8px; padding:24px 16px; text-align:center; background:var(--ivory);}
+  .pay-card .ic{font-size:28px;}
+  .pay-card .t{font-family:'Cormorant SC',serif; font-size:19px; font-weight:600; margin:8px 0 4px;}
+  .pay-card .d{font-size:12.5px; opacity:.7;}
+  .pay-card.selected{background:var(--maroon); color:var(--ivory); box-shadow:var(--shadow);}
+  .pay-card.selected .d{opacity:.85;}
+
+  .confirm-box{text-align:center; max-width:520px; margin:0 auto;}
+  .confirm-box .ic{font-size:56px; margin-bottom:14px;}
+  .booking-ref{font-family:'Barlow Condensed',sans-serif; font-size:22px; letter-spacing:0.1em; background:var(--gold-light); color:var(--maroon-deep); padding:10px 20px; border-radius:6px; display:inline-block; margin:16px 0; font-weight:700;}
+
+  /* ---------- Reviews ---------- */
+  .review-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px;}
+  .review-card{background:var(--ivory); border:1px solid var(--gold); border-radius:8px; padding:26px; position:relative;}
+  .review-card::before{content:"\201C"; font-family:'Cormorant SC',serif; font-size:60px; color:var(--gold-light); position:absolute; top:6px; left:14px; line-height:1;}
+  .review-card p{position:relative; z-index:1; font-size:15px; margin-bottom:16px; padding-top:18px;}
+  .review-name{font-family:'Barlow Condensed',sans-serif; font-weight:700; letter-spacing:0.04em; color:var(--maroon);}
+  .review-stars{color:var(--gold); letter-spacing:2px; margin-bottom:4px;}
+
+  /* ---------- Support ---------- */
+  .support-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start;}
+  .support-info .row{display:flex; gap:14px; margin-bottom:20px; align-items:flex-start;}
+  .support-info .ic{font-size:22px; width:34px;}
+  .support-info h4{font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; letter-spacing:0.1em; font-size:13px; color:var(--gold-light); margin-bottom:4px;}
+  .dark input,.dark textarea{background:#22362F; border:2px solid var(--gold); color:var(--ivory);}
+  .dark label{color:var(--gold-light);}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{border-bottom:1px solid var(--gold); max-width:800px; margin:0 auto;}
+  .faq-q{
+    display:flex; justify-content:space-between; align-items:center; padding:20px 4px; cursor:pointer;
+    font-family:'Cormorant SC',serif; font-size:19px; font-weight:600; color:var(--maroon);
+  }
+  .faq-q .plus{font-size:22px; color:var(--red); transition:transform .2s;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .3s ease; font-size:15px; opacity:.85;}
+  .faq-item.open .faq-a{max-height:200px; padding-bottom:18px;}
+
+  /* ---------- Cart Drawer ---------- */
+  .drawer-overlay{position:fixed; inset:0; background:rgba(20,10,5,0.45); z-index:99; display:none;}
+  .drawer-overlay.open{display:block;}
+  .drawer{
+    position:fixed; top:0; right:-400px; width:380px; max-width:92vw; height:100%; background:var(--cream); z-index:100;
+    box-shadow:-10px 0 30px rgba(0,0,0,0.25); transition:right .3s ease; display:flex; flex-direction:column;
+    border-left:3px solid var(--gold);
+  }
+  .drawer.open{right:0;}
+  .drawer-head{padding:22px; background:var(--maroon); color:var(--ivory); display:flex; justify-content:space-between; align-items:center;}
+  .drawer-head h3{color:var(--ivory); font-size:22px;}
+  .drawer-close{background:none;border:none;color:var(--ivory);font-size:22px;}
+  .drawer-body{flex:1; overflow-y:auto; padding:20px;}
+  .drow{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid #E4D6AE;}
+  .drow .n{font-size:14.5px; font-weight:500;}
+  .drow .p{font-size:12px; color:var(--red); font-family:'Barlow Condensed',sans-serif;}
+  .drawer-foot{padding:20px; border-top:2px solid var(--gold);}
+  .drawer-foot .total{display:flex; justify-content:space-between; font-family:'Cormorant SC',serif; font-size:24px; margin-bottom:14px;}
+
+  footer{background:var(--maroon-deep); color:var(--ivory); text-align:center; padding:34px 20px; font-size:13.5px;}
+  footer .fbrand{font-family:'Cormorant SC',serif; font-size:20px; color:var(--gold-light); margin-bottom:6px;}
+
+  @media(max-width:860px){
+    nav.links{display:none;}
+    .menu-toggle{display:block;}
+    .hero-inner{grid-template-columns:1fr;}
+    .booking-layout{grid-template-columns:1fr;}
+    .cart-side{position:relative; top:0;}
+    .form-grid{grid-template-columns:1fr;}
+    .pay-grid{grid-template-columns:1fr;}
+    .support-grid{grid-template-columns:1fr;}
+  }
+  nav.links.mobile-open{
+    display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:var(--cream);
+    padding:16px 24px; gap:16px; border-bottom:2px solid var(--gold); box-shadow:var(--shadow);
+  }
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="navbar">
+    <div class="brand">
+      <div class="mark">A</div>
+      <div class="brand-name">Abhi Tent House<small>Tinsukia · Assam</small></div>
+    </div>
+    <nav class="links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#catalog">Catalog</a>
+      <a href="#booking">Booking</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#support">Support</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <button class="cart-btn" onclick="openDrawer()">🧺 Cart <span class="cart-count" id="cartCount">0</span></button>
+      <button class="menu-toggle" onclick="document.getElementById('navLinks').classList.toggle('mobile-open')">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home" style="padding-top:0;">
+  <div class="hero-drape">
+    <svg viewBox="0 0 1200 150" preserveAspectRatio="none">
+      <path d="M0,0 L1200,0 L1200,10 Q900,10 700,60 Q650,72 600,74 Q550,72 500,60 Q300,10 0,10 Z" fill="#9E1B24"/>
+      <path d="M0,0 L1200,0 L1200,6 Q900,6 700,54 Q650,66 600,68 Q550,66 500,54 Q300,6 0,6 Z" fill="#F6EFDD" opacity="0.9"/>
+      <circle cx="600" cy="26" r="20" fill="#C6961D" stroke="#5C1220" stroke-width="2"/>
+      <path d="M600,14 l3,7 7,1 -5,5 1,7 -6,-4 -6,4 1,-7 -5,-5 7,-1 z" fill="#9E1B24"/>
+    </svg>
+  </div>
+  <div class="wrap hero-inner">
+    <div>
+      <p class="eyebrow">Weaving Every Celebration Since Rupai Saiding</p>
+      <h1>Your Event, <span>Draped in Assamese Tradition</span></h1>
+      <p class="hero-tag">From wedding mandaps to birthday marquees, Abhi Tent House brings chairs, cookware, lighting and royal singhashan seating to your doorstep in Tinsukia — with one honest price list and no surprises.</p>
+      <div class="hero-cta">
+        <a href="#booking" class="btn btn-solid">Start Booking</a>
+        <a href="#catalog" class="btn btn-outline">View Price List</a>
+      </div>
+      <div class="trust-row">
+        <div class="trust-item"><span class="dot"></span>Direct Client Communication</div>
+        <div class="trust-item"><span class="dot"></span>Agreements &amp; Transparency</div>
+        <div class="trust-item"><span class="dot"></span>End-to-End Management</div>
+        <div class="trust-item"><span class="dot"></span>Trusted &amp; Reliable Service</div>
+      </div>
+    </div>
+    <div class="hero-scene">
+      <div class="sky"></div>
+      <div class="sun"></div>
+      <div class="hills"></div>
+      <div class="temple">
+        <div class="roof"></div>
+        <div class="body"><div class="door"></div></div>
+      </div>
+      <div class="water"></div>
+      <div class="gold-frame"></div>
+    </div>
+  </div>
+</section>
+<div class="gamosa-strip"></div>
+
+<!-- ================= CATALOG ================= -->
+<section id="catalog">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The Price List</p>
+      <h2>Everything We Manage</h2>
+      <p>36 essentials for every occasion — priced per piece, per day. Filter by category or search directly in the booking form below.</p>
+    </div>
+    <div class="cat-tabs" id="catTabs"></div>
+    <div class="price-ledger" id="ledger"></div>
+  </div>
+</section>
+
+<div class="gamosa-strip thin"></div>
+
+<!-- ================= BOOKING ================= -->
+<section id="booking">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Reserve Your Rentals</p>
+      <h2>Book in Five Simple Steps</h2>
+    </div>
+
+    <div class="steps" id="stepsBar"></div>
+
+    <!-- STEP 1: EVENT TYPE -->
+    <div class="step-panel active" id="panel-1">
+      <div class="event-grid" id="eventGrid"></div>
+    </div>
+
+    <!-- STEP 2: ITEMS -->
+    <div class="step-panel" id="panel-2">
+      <div class="booking-layout">
+        <div>
+          <input type="text" class="item-search" id="itemSearch" placeholder="Search an item, e.g. chair, generator, singhashan...">
+          <div class="booking-items" id="bookingItems"></div>
+        </div>
+        <div class="cart-side">
+          <h3>Your Selection</h3>
+          <div id="sideCart"><div class="empty">No items added yet.</div></div>
+          <div class="total-row"><span>Total</span><span>₹<span id="sideTotal">0</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: DETAILS -->
+    <div class="step-panel" id="panel-3">
+      <form class="form-grid" id="detailsForm" onsubmit="return false;">
+        <div>
+          <label>Full Name *</label>
+          <input type="text" id="cName" required>
+        </div>
+        <div>
+          <label>Phone Number *</label>
+          <input type="tel" id="cPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
+          <div class="err" id="errPhone">Enter a valid 10-digit phone number.</div>
+        </div>
+        <div>
+          <label>Aadhaar Card Number *</label>
+          <input type="text" id="cAadhaar" required maxlength="12" pattern="[0-9]{12}" placeholder="12-digit Aadhaar number">
+          <div class="err" id="errAadhaar">Enter a valid 12-digit Aadhaar number.</div>
+        </div>
+        <div>
+          <label>Gender *</label>
+          <div class="radio-row">
+            <label><input type="radio" name="gender" value="Female" required> Female</label>
+            <label><input type="radio" name="gender" value="Male"> Male</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+          </div>
+        </div>
+        <div class="full">
+          <label>Address *</label>
+          <textarea id="cAddress" required placeholder="House / village / town, PO, district, state, PIN"></textarea>
+        </div>
+        <div class="full">
+          <label>Email (optional)</label>
+          <input type="email" id="cEmail" placeholder="you@example.com">
+          <div class="hint">We'll only use your Aadhaar and phone number to confirm identity for the rental agreement — never shared with third parties.</div>
+        </div>
+      </form>
+    </div>
+
+    <!-- STEP 4: SUMMARY -->
+    <div class="step-panel" id="panel-4">
+      <div class="summary-box" id="summaryBox"></div>
+    </div>
+
+    <!-- STEP 5: PAYMENT -->
+    <div class="step-panel" id="panel-5">
+      <div class="pay-grid" id="payGrid">
+        <div class="pay-card" data-pay="Online Payment">
+          <div class="ic">📱</div><div class="t">Online / UPI</div><div class="d">Pay instantly via UPI or net banking</div>
+        </div>
+        <div class="pay-card" data-pay="Card Payment">
+          <div class="ic">💳</div><div class="t">Card Payment</div><div class="d">Debit or credit card</div>
+        </div>
+        <div class="pay-card" data-pay="Cash on Delivery">
+          <div class="ic">💵</div><div class="t">Cash on Delivery</div><div class="d">Pay when items are delivered</div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:30px;">
+        <button class="btn btn-solid" id="confirmBtn" onclick="confirmBooking()" disabled>Confirm Booking</button>
+      </div>
+    </div>
+
+    <!-- CONFIRMATION -->
+    <div class="step-panel" id="panel-6">
+      <div class="confirm-box">
+        <div class="ic">🪔</div>
+        <h2>Booking Confirmed!</h2>
+        <p>Thank you, <span id="confName"></span>. Your rental request has been recorded.</p>
+        <div class="booking-ref" id="bookingRef"></div>
+        <p style="font-size:14.5px; opacity:.8;">Owner Sadhan Baruah will call you on the number provided to finalize delivery and pickup timing. For urgent queries, call <strong>9954385423</strong>.</p>
+        <div style="margin-top:26px;"><a href="#home" class="btn btn-outline" onclick="resetBooking()">Book Another Event</a></div>
+      </div>
+    </div>
+
+    <div class="step-nav" id="stepNav">
+      <button class="btn btn-outline" id="prevBtn" onclick="prevStep()">← Back</button>
+      <button class="btn btn-solid" id="nextBtn" onclick="nextStep()">Continue →</button>
+    </div>
+  </div>
+</section>
+
+<div class="gamosa-strip"></div>
+
+<!-- ================= REVIEWS ================= -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Kind Words</p>
+      <h2>What Our Customers Say</h2>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>Booked chairs, a generator and dining tables for my daughter's wedding. Everything arrived on time and the setup team was very polite.</p>
+        <div class="review-name">— Rupam Gogoi, Tinsukia</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>The Singhashan pair made our reception look royal. Fair pricing and Sadhan Da personally checked on the arrangements.</p>
+        <div class="review-name">— Mridula Baruah, Rupai Saiding</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p>Used them for a corporate offsite — tirpal, tables and lighting were all in great condition. Will book again next year.</p>
+        <div class="review-name">— Dipankar Saikia, Digboi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUPPORT ================= -->
+<section id="support" class="dark">
+  <div class="wrap support-grid">
+    <div class="support-info">
+      <p class="eyebrow">We're Here to Help</p>
+      <h2 style="margin:10px 0 24px;">Customer Support</h2>
+      <div class="row"><div class="ic">☎️</div><div><h4>Call the Owner</h4><p>Sadhan Baruah — 9954385423</p></div></div>
+      <div class="row"><div class="ic">📍</div><div><h4>Visit Us</h4><p>Opposite Rupai Buddha Vihara, Bijoy Nagar, Rupai Saiding, Dist. Tinsukia, Assam</p></div></div>
+      <div class="row"><div class="ic">🕐</div><div><h4>Hours</h4><p>Open daily, 7:00 AM – 9:00 PM</p></div></div>
+    </div>
+    <div>
+      <form onsubmit="return sendSupport(event)">
+        <div style="margin-bottom:16px;"><label>Your Name</label><input type="text" required id="supName"></div>
+        <div style="margin-bottom:16px;"><label>Phone Number</label><input type="tel" required id="supPhone"></div>
+        <div style="margin-bottom:16px;"><label>Message</label><textarea required id="supMsg" placeholder="Tell us how we can help..."></textarea></div>
+        <button class="btn btn-solid" type="submit" style="width:100%;">Send Message</button>
+        <p id="supConfirm" style="display:none; margin-top:12px; color:var(--gold-light); font-size:14px;">Thanks — your message has been noted. We'll call you shortly.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Good to Know</p>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="fbrand">Abhi Tent House</div>
+  <div>Owner: Sadhan Baruah · 9954385423 · Opposite Rupai Buddha Vihara, Bijoy Nagar, Rupai Saiding, Dist. Tinsukia, Assam</div>
+  <div style="margin-top:8px; opacity:.6;">Your trusted partner for all occasions &amp; celebrations — we manage it all.</div>
+</footer>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <div class="total"><span>Total</span><span>₹<span id="drawerTotal">0</span></span></div>
+    <a href="#booking" class="btn btn-solid" style="width:100%; text-align:center; display:block;" onclick="closeDrawer(); goToStep(2);">Review in Booking</a>
+  </div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const CATALOG = [
+  {cat:"Seating & Furniture", items:[
+    ["Plastic Chair",5],["Desk Bench",50],["Mattress",30],["Chair Cover",10]
+  ]},
+  {cat:"Royal Seating (Singhashan)", items:[
+    ["Singhashan (Pair)",500],["Singhashan (Single)",300]
+  ]},
+  {cat:"Cookware", items:[
+    ["Karahi (Small)",50],["Karahi (Big)",100],["Iron Karahi (Big)",120],
+    ["Saspen (Small)",50],["Saspen (Big)",100],["Gamla (Hole)",50],["Gamla",30],["Steel Gamla",20]
+  ]},
+  {cat:"Kitchen Tools & Storage", items:[
+    ["Balti",20],["Jar",10],["Hatta",10],["Tray",10],["Khanti",20],["Jagara",20]
+  ]},
+  {cat:"Dining", items:[
+    ["Dining Table",50],["Dining Cloth",20],["Skin Cloth (1 Meter)",5]
+  ]},
+  {cat:"Tent, Cover & Flooring", items:[
+    ["Tirpal",200],["Polythene",10],["Carpet",200],["Board",100]
+  ]},
+  {cat:"Water & Wash", items:[
+    ["Plastic Water Drum",100],["Steel Water Drum",100],["Basin (Set)",150]
+  ]},
+  {cat:"Cooking Power", items:[
+    ["Gas Stove",100],["Double Gas Stove",200]
+  ]},
+  {cat:"Power & Lighting", items:[
+    ["Fan (Stand)",150],["Generator",700],["Bulb",50],["LED Halozine Light",100]
+  ]}
+];
+const EVENT_TYPES = [
+  ["💍","Wedding"],["🎂","Birthday"],["🏢","Corporate"],["🎉","Anniversary"],["🕉️","Religious"],["✨","Other"]
+];
+const FAQS = [
+  ["How far in advance should I book?","We recommend booking at least 7–10 days before your event, especially during the wedding season (Nov–Feb), to guarantee availability of Singhashan sets and generators."],
+  ["Do you deliver and pick up?","Yes, delivery and pickup are arranged within Tinsukia district. Charges depend on distance from Rupai Saiding and are confirmed when Sadhan Baruah calls to finalize your booking."],
+  ["Is there a security deposit?","A refundable deposit may apply for high-value items like generators and Singhashan sets, discussed directly with the owner before confirmation."],
+  ["What if an item is damaged or lost?","Customers are responsible for items during the rental period. Damage or loss is charged at replacement cost, as agreed in the rental agreement."],
+  ["Can I change my order after booking?","Yes — call 9954385423 any time before delivery to adjust quantities or items, subject to availability."],
+  ["What payment methods are accepted?","Online/UPI payment, card payment, and cash on delivery are all accepted, as chosen during checkout."]
+];
+
+/* ============ STATE ============ */
+let cart = {}; // name -> {qty, price}
+let currentStep = 1;
+let selectedEvent = null;
+let selectedPayment = null;
+let activeCatFilter = "All";
+
+/* ============ RENDER: NAV CATEGORY TABS + LEDGER ============ */
+function renderCatalog(){
+  const tabsEl = document.getElementById('catTabs');
+  const cats = ["All", ...CATALOG.map(c=>c.cat)];
+  tabsEl.innerHTML = cats.map(c=>`<button class="cat-tab ${c===activeCatFilter?'active':''}" onclick="setCatFilter('${c.replace(/'/g,"\\'")}')">${c}</button>`).join('');
+
+  const ledger = document.getElementById('ledger');
+  const groups = activeCatFilter==="All" ? CATALOG : CATALOG.filter(c=>c.cat===activeCatFilter);
+  ledger.innerHTML = groups.map(g=>`
+    <div class="ledger-group">
+      <div class="ledger-title">${g.cat}</div>
+      ${g.items.map(([n,p])=>`<div class="ledger-row"><span>${n}</span><span class="amt">₹${p}</span></div>`).join('')}
+    </div>
+  `).join('');
+}
+function setCatFilter(c){ activeCatFilter = c; renderCatalog(); }
+
+/* ============ RENDER: EVENT GRID ============ */
+function renderEvents(){
+  const el = document.getElementById('eventGrid');
+  el.innerHTML = EVENT_TYPES.map(([ic,name])=>`
+    <div class="event-card ${selectedEvent===name?'selected':''}" onclick="selectEvent('${name}')">
+      <span class="ic">${ic}</span>${name}
+    </div>
+  `).join('');
+}
+function selectEvent(name){ selectedEvent = name; renderEvents(); }
+
+/* ============ RENDER: BOOKING ITEM PICKER ============ */
+function renderBookingItems(filter=""){
+  const el = document.getElementById('bookingItems');
+  const f = filter.trim().toLowerCase();
+  let html = "";
+  CATALOG.forEach(g=>{
+    const matched = g.items.filter(([n])=>n.toLowerCase().includes(f));
+    if(matched.length===0) return;
+    html += `<div class="booking-cat-title">${g.cat}</div>`;
+    matched.forEach(([n,p])=>{
+      const qty = cart[n]?cart[n].qty:0;
+      html += `<div class="item-row">
+        <div><div class="iname">${n}</div><div class="iprice">₹${p} / unit</div></div>
+        <div class="qty-ctrl">
+          <button onclick="changeQty('${n.replace(/'/g,"\\'")}',${p},-1)">−</button>
+          <span class="qv" id="qv-${cssSafe(n)}">${qty}</span>
+          <button onclick="changeQty('${n.replace(/'/g,"\\'")}',${p},1)">+</button>
+        </div>
+      </div>`;
+    });
+  });
+  el.innerHTML = html || '<p style="opacity:.6; padding:20px 0;">No items match your search.</p>';
+}
+function cssSafe(n){ return n.replace(/[^a-zA-Z0-9]/g,''); }
+
+function changeQty(name, price, delta){
+  if(!cart[name]) cart[name] = {qty:0, price};
+  cart[name].qty = Math.max(0, cart[name].qty + delta);
+  if(cart[name].qty===0) delete cart[name];
+  const qv = document.getElementById('qv-'+cssSafe(name));
+  if(qv) qv.textContent = cart[name]?cart[name].qty:0;
+  refreshAllCartViews();
+}
+
+function cartTotal(){
+  return Object.values(cart).reduce((s,i)=>s+i.qty*i.price,0);
+}
+function cartItemCount(){
+  return Object.values(cart).reduce((s,i)=>s+i.qty,0);
+}
+
+function refreshAllCartViews(){
+  // top nav badge
+  document.getElementById('cartCount').textContent = cartItemCount();
+  // side cart in booking step 2
+  const side = document.getElementById('sideCart');
+  const entries = Object.entries(cart);
+  if(entries.length===0){
+    side.innerHTML = '<div class="empty">No items added yet.</div>';
+  } else {
+    side.innerHTML = entries.map(([n,d])=>`<div class="crow"><span>${n} × ${d.qty}</span><span>₹${n && (d.qty*d.price)}</span></div>`).join('');
+  }
+  document.getElementById('sideTotal').textContent = cartTotal();
+  // drawer
+  const db = document.getElementById('drawerBody');
+  if(entries.length===0){
+    db.innerHTML = '<p style="opacity:.6; padding:20px 0;">Your cart is empty. Browse the catalog or start a booking to add items.</p>';
+  } else {
+    db.innerHTML = entries.map(([n,d])=>`
+      <div class="drow">
+        <div><div class="n">${n}</div><div class="p">₹${d.price} × ${d.qty} = ₹${d.qty*d.price}</div></div>
+        <div class="qty-ctrl">
+          <button onclick="changeQty('${n.replace(/'/g,"\\'")}',${d.price},-1)">−</button>
+          <span class="qv">${d.qty}</span>
+          <button onclick="changeQty('${n.replace(/'/g,"\\'")}',${d.price},1)">+</button>
+        </div>
+      </div>`).join('');
+  }
+  document.getElementById('drawerTotal').textContent = cartTotal();
+}
+
+document.getElementById('itemSearch').addEventListener('input', e=>renderBookingItems(e.target.value));
+
+/* ============ CART DRAWER OPEN/CLOSE ============ */
+function openDrawer(){ document.getElementById('drawer').classList.add('open'); document.getElementById('drawerOverlay').classList.add('open'); }
+function closeDrawer(){ document.getElementById('drawer').classList.remove('open'); document.getElementById('drawerOverlay').classList.remove('open'); }
+
+/* ============ BOOKING STEPS ============ */
+const STEP_LABELS = ["Event","Items","Details","Summary","Payment"];
+function renderStepsBar(){
+  const bar = document.getElementById('stepsBar');
+  bar.innerHTML = STEP_LABELS.map((lbl,i)=>{
+    const n = i+1;
+    const cls = n===currentStep ? 'active' : (n<currentStep ? 'done' : '');
+    return `<div class="step-dot ${cls}"><div class="num">${n}</div><div class="lbl">${lbl}</div></div>`;
+  }).join('');
+}
+
+function goToStep(n){
+  currentStep = n;
+  document.querySelectorAll('.step-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+n).classList.add('active');
+  renderStepsBar();
+  const nav = document.getElementById('stepNav');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  if(n===6){ nav.style.display='none'; }
+  else {
+    nav.style.display='flex';
+    prevBtn.style.visibility = n===1 ? 'hidden' : 'visible';
+    nextBtn.textContent = n===5 ? 'Continue →' : 'Continue →';
+    nextBtn.style.display = n===5 ? 'none' : 'inline-block';
+  }
+  if(n===4) renderSummary();
+  window.scrollTo({top: document.getElementById('booking').offsetTop - 90, behavior:'smooth'});
+}
+
+function nextStep(){
+  if(currentStep===1){
+    if(!selectedEvent){ alert('Please select an event type to continue.'); return; }
+  }
+  if(currentStep===2){
+    if(Object.keys(cart).length===0){ alert('Please add at least one item to your cart.'); return; }
+  }
+  if(currentStep===3){
+    if(!validateDetails()) return;
+  }
+  goToStep(Math.min(currentStep+1,6));
+}
+function prevStep(){ goToStep(Math.max(currentStep-1,1)); }
+
+function validateDetails(){
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const aadhaar = document.getElementById('cAadhaar').value.trim();
+  const address = document.getElementById('cAddress').value.trim();
+  const gender = document.querySelector('input[name=gender]:checked');
+  let ok = true;
+  document.getElementById('errPhone').style.display='none';
+  document.getElementById('errAadhaar').style.display='none';
+  if(!/^\d{10}$/.test(phone)){ document.getElementById('errPhone').style.display='block'; ok=false; }
+  if(!/^\d{12}$/.test(aadhaar)){ document.getElementById('errAadhaar').style.display='block'; ok=false; }
+  if(!name || !address || !gender){ alert('Please fill in all required fields (name, address, gender).'); ok=false; }
+  return ok;
+}
+
+function renderSummary(){
+  const entries = Object.entries(cart);
+  const total = cartTotal();
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const aadhaar = document.getElementById('cAadhaar').value.trim();
+  const gender = document.querySelector('input[name=gender]:checked')?.value || '';
+  const address = document.getElementById('cAddress').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+
+  document.getElementById('summaryBox').innerHTML = `
+    <h4>Event</h4>
+    <div class="srow"><span>Type</span><span>${selectedEvent}</span></div>
+    <div class="sline"></div>
+    <h4>Rental Items</h4>
+    ${entries.map(([n,d])=>`<div class="srow"><span>${n} × ${d.qty}</span><span>₹${d.qty*d.price}</span></div>`).join('')}
+    <div class="sline"></div>
+    <div class="srow" style="font-weight:700; font-size:18px;"><span>Total</span><span>₹${total}</span></div>
+    <div class="sline"></div>
+    <h4>Customer Details</h4>
+    <div class="srow"><span>Name</span><span>${name}</span></div>
+    <div class="srow"><span>Phone</span><span>${phone}</span></div>
+    <div class="srow"><span>Aadhaar</span><span>XXXX-XXXX-${aadhaar.slice(-4)}</span></div>
+    <div class="srow"><span>Gender</span><span>${gender}</span></div>
+    <div class="srow"><span>Address</span><span style="text-align:right; max-width:60%;">${address}</span></div>
+    ${email?`<div class="srow"><span>Email</span><span>${email}</span></div>`:''}
+  `;
+}
+
+/* Payment selection */
+document.getElementById('payGrid').addEventListener('click', e=>{
+  const card = e.target.closest('.pay-card');
+  if(!card) return;
+  document.querySelectorAll('.pay-card').forEach(c=>c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedPayment = card.dataset.pay;
+  document.getElementById('confirmBtn').disabled = false;
+});
+
+function confirmBooking(){
+  if(!selectedPayment) return;
+  const ref = 'ABH-' + Math.random().toString(36).slice(2,7).toUpperCase() + '-' + new Date().getFullYear();
+  document.getElementById('confName').textContent = document.getElementById('cName').value.trim();
+  document.getElementById('bookingRef').textContent = 'Booking Ref: ' + ref + '  ·  Payment: ' + selectedPayment;
+  goToStep(6);
+}
+
+function resetBooking(){
+  cart = {}; selectedEvent = null; selectedPayment = null;
+  document.getElementById('detailsForm').reset();
+  document.querySelectorAll('.pay-card').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('confirmBtn').disabled = true;
+  refreshAllCartViews();
+  renderEvents();
+  renderBookingItems();
+  goToStep(1);
+}
+
+/* ============ SUPPORT FORM ============ */
+function sendSupport(e){
+  e.preventDefault();
+  document.getElementById('supConfirm').style.display='block';
+  e.target.reset();
+  return false;
+}
+
+/* ============ FAQ ============ */
+function renderFaq(){
+  document.getElementById('faqList').innerHTML = FAQS.map((f,i)=>`
+    <div class="faq-item" id="faq-${i}">
+      <div class="faq-q" onclick="toggleFaq(${i})"><span>${f[0]}</span><span class="plus">+</span></div>
+      <div class="faq-a">${f[1]}</div>
+    </div>
+  `).join('');
+}
+function toggleFaq(i){ document.getElementById('faq-'+i).classList.toggle('open'); }
+
+/* ============ INIT ============ */
+renderCatalog();
+renderEvents();
+renderBookingItems();
+renderStepsBar();
+renderFaq();
+refreshAllCartViews();
+document.getElementById('nextBtn').style.display='inline-block';
+</script>
+</body>
+</html>
